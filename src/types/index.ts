@@ -74,6 +74,26 @@ export interface Project {
   tags: string[];
   repoUrl?: string;
   liveUrl?: string;
+  /** Demo video: an (unlisted) YouTube link or a path to an mp4/webm file. */
+  video?: ProjectVideo;
+  /** Diagrams / screenshots shown as the stacked-card gallery. */
+  gallery?: GalleryImage[];
+}
+
+/** A demo video attached to a project. */
+export interface ProjectVideo {
+  /** YouTube watch/share/embed URL, or a path/URL to a .mp4/.webm file. */
+  url: string;
+  title?: string;
+  /** Optional poster image for file-based videos. */
+  poster?: string;
+}
+
+/** One diagram or screenshot in a project gallery. */
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 /** Contact information (displayed only — no forms/APIs per the brief). */
