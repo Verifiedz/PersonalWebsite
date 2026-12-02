@@ -12,7 +12,58 @@
       "Developed a cross-platform mobile frontend utilizing React Native (Expo SDK 54) with secure device token storage and Expo Push API timezone-aware notification handling."
     ],
     "tags": ["C#", ".NET", "Docker", "PostgreSQL", "Redis", "YARP", "React Native", "QLoRA"],
-    "repoUrl": "https://github.com/Verifiedz/AI-Wellness-Platform"
+    "repoUrl": "https://github.com/Verifiedz/AI-Wellness-Platform",
+    "video": {
+      "url": "https://youtu.be/mYHb1AEiOZI",
+      "title": "Sakina AI demo"
+    },
+    "gallery": [
+      {
+        "src": "/images/projects/sakina-ai/welcome.webp",
+        "alt": "Sakina welcome screen",
+        "caption": "Welcome screen: a calm first impression with a single call to action."
+      },
+      {
+        "src": "/images/projects/sakina-ai/onboarding.webp",
+        "alt": "Onboarding preference setup",
+        "caption": "Onboarding: users pick what brings them to the app to personalise their experience."
+      },
+      {
+        "src": "/images/projects/sakina-ai/home.webp",
+        "alt": "Sakina home dashboard",
+        "caption": "Home: daily check-in, a reflective prompt, and quick actions to Journal, Chat, Breathe and Check-in."
+      },
+      {
+        "src": "/images/projects/sakina-ai/chat.webp",
+        "alt": "New chat screen",
+        "caption": "AI chat: a new conversation with suggested starter prompts."
+      },
+      {
+        "src": "/images/projects/sakina-ai/chat-conversation.webp",
+        "alt": "Example AI conversation",
+        "caption": "AI chat in use: empathetic, short replies that ask follow-up questions, with in-line mood check-ins."
+      },
+      {
+        "src": "/images/projects/sakina-ai/journal.webp",
+        "alt": "Mood journal entry",
+        "caption": "Journal: mood, energy and emotion tracking with an auto-saved free-text reflection."
+      },
+      {
+        "src": "/images/projects/sakina-ai/breathe.webp",
+        "alt": "Guided breathing exercise",
+        "caption": "Breathe: a guided breathing exercise with a pacing animation."
+      },
+      {
+        "src": "/images/projects/sakina-ai/profile.webp",
+        "alt": "Profile and settings",
+        "caption": "Profile: streaks, theming (dark mode, accent colours), notifications and privacy settings."
+      },
+      {
+        "src": "/images/projects/sakina-ai/architecture.webp",
+        "alt": "System architecture diagram",
+        "caption": "Architecture: React Native client, YARP gateway, .NET microservices, Redis caching, PostgreSQL per service and the AI wrapper."
+      }
+    ]
   },
   {
     "slug": "financial-portfolio-manager",

@@ -112,7 +112,7 @@ export default function ImageCarousel({ images }: { images: GalleryImage[] }) {
                     src={image.src}
                     alt={image.alt}
                     draggable={false}
-                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain"
                   />
                   {isActive && (
