@@ -2,7 +2,7 @@
   {
     "slug": "sakina-ai",
     "title": "Sakina AI - AI Wellness Companion",
-    "image": "/images/projects/sakina-ai.png",
+    "image": "/images/projects/sakina-ai.svg",
     "description": "A microservices-based mobile wellness application integrating an autonomous 6-container Docker architecture and a locally fine-tuned language model.",
     "longDescription": "Sakina AI was developed as a comprehensive mobile wellness companion that provides AI-driven conversational support, mood journaling, and timezone-aware push notifications. Transitioning from an initial architectural blueprint to a live system, the backend was orchestrated into four core microservices (Chat, Auth, AI Wrapper, and Notification) passing through a high-throughput YARP API Gateway. To ensure strict user privacy and eliminate recurring cloud costs, a lightweight open-source LLM was fine-tuned locally using QLoRA with 4-bit NF4 quantization, maintaining target inference latencies under three seconds. On the data layer, a Redis Cache-Aside pattern was integrated with the PostgreSQL instances to achieve an approximate 87% average reduction in session-retrieval latency under multi-user concurrent loads.",
     "contributions": [
