@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Sakina"><defs>
+  <linearGradient id="s-petal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5AF0DA" stop-opacity="0.95"/><stop offset="1" stop-color="#7A95FF"/>
+  </linearGradient>
+  <linearGradient id="s-leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7A95FF" stop-opacity="0.55"/><stop offset="1" stop-color="#7A95FF" stop-opacity="0.85"/>
+  </linearGradient>
+  <linearGradient id="s-center" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5AF0DA"/><stop offset="1" stop-color="#5AF0DA" stop-opacity="0.75"/>
+  </linearGradient></defs>
+  <path d="M18 64 C24 52, 38 50, 48 58 C40 64, 28 66, 18 64 Z" fill="url(#s-leaf)"/>
+  <path d="M78 64 C72 52, 58 50, 48 58 C56 64, 68 66, 78 64 Z" fill="url(#s-leaf)"/>
+  <path d="M48 58 C30 58, 22 42, 26 28 C38 30, 48 42, 48 58 Z" fill="url(#s-petal)" opacity="0.8"/>
+  <path d="M48 58 C66 58, 74 42, 70 28 C58 30, 48 42, 48 58 Z" fill="url(#s-petal)" opacity="0.8"/>
+  <path d="M48 58 C38 54, 34 38, 40 22 C48 28, 52 42, 48 58 Z" fill="url(#s-petal)" opacity="0.92"/>
+  <path d="M48 58 C58 54, 62 38, 56 22 C48 28, 44 42, 48 58 Z" fill="url(#s-petal)" opacity="0.92"/>
+  <path d="M48 58 C44 48, 44 30, 48 16 C52 30, 52 48, 48 58 Z" fill="url(#s-center)"/>
+  <circle cx="48" cy="56" r="3" fill="#7A95FF"/></svg>

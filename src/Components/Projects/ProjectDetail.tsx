@@ -7,6 +7,7 @@ import { Button } from "@/Components/ui/button";
 import projectsData from "@/data/projects.json";
 import type { Project } from "@/types";
 import NotFound from "@/Components/NotFound";
+import ProjectMedia from "@/Components/Projects/Media/ProjectMedia";
 
 const projects = projectsData as Project[];
 
@@ -68,6 +69,9 @@ export default function ProjectDetail() {
               {project.longDescription ?? project.description}
             </p>
           </section>
+
+          {/* Optional demo video + stacked image gallery */}
+          <ProjectMedia project={project} />
 
           {/* Contributions */}
           {project.contributions && project.contributions.length > 0 && (

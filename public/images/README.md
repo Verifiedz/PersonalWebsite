@@ -12,3 +12,22 @@ Expected assets (referenced by the starter JSON):
 
 You can change any of these paths by editing the corresponding file in
 `src/data/`.
+
+## Project video & image gallery (optional, any project)
+
+Add either or both to a project in `src/data/projects.json`; projects without
+them are unchanged.
+
+```json
+"video": { "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX", "title": "Sakina AI demo" },
+"gallery": [
+  { "src": "/images/projects/sakina/chat.png", "alt": "Chat screen", "caption": "AI chat" },
+  { "src": "/images/projects/sakina/architecture.png", "alt": "Architecture diagram", "caption": "Service architecture" }
+]
+```
+
+- `video.url`: an unlisted YouTube link (watch / youtu.be / embed all work), or a
+  path to a self-hosted `.mp4` / `.webm` under `public/`.
+- `gallery`: put files under `public/images/projects/<slug>/`. Click a side card
+  (or use the arrows, ← → keys, or swipe) to bring it to the front; click the
+  front card to enlarge it.
