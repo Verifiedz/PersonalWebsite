@@ -13,6 +13,10 @@
     ],
     "tags": ["C#", ".NET", "Docker", "PostgreSQL", "Redis", "YARP", "React Native", "QLoRA"],
     "repoUrl": "https://github.com/Verifiedz/AI-Wellness-Platform",
+    "video": {
+      "url": "https://youtu.be/mYHb1AEiOZI",
+      "title": "Sakina AI demo"
+    },
     "gallery": [
       {
         "src": "/images/projects/sakina-ai/welcome.webp",
