@@ -22,7 +22,7 @@
     "All of this is one Rust binary with zero required external services — not Postgres, not Redis, not a container. `cargo build --release` and a config file is the whole deployment story."
   ],
   "testing": {
-    "summary": "550 tests passing, 0 failed, across every crate in the workspace — `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test --workspace` all gate every change before it merges.",
+    "summary": "1,278 tests passing, 0 failed, across every crate in the workspace — `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test --workspace` all gate every change before it merges.",
     "image": null
   },
   "videos": [
