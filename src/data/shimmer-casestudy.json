@@ -25,7 +25,23 @@
     "summary": "550 tests passing, 0 failed, across every crate in the workspace — `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test --workspace` all gate every change before it merges.",
     "image": null
   },
-  "videos": [],
+  "videos": [
+    {
+      "url": "https://youtu.be/SnNNnEwi3gc",
+      "title": "Workspaces: manual launch through the CLI",
+      "heading": "Workspaces — Manual Launch"
+    },
+    {
+      "url": "https://youtu.be/xPkszl_8DZM",
+      "title": "Scheduler firing a workspace launch on its own",
+      "heading": "Scheduler → Workspace Launch"
+    },
+    {
+      "url": "https://youtu.be/tcrrdw_j2rA",
+      "title": "Fetchers pulling real items from live sources",
+      "heading": "Fetchers"
+    }
+  ],
   "aiWorkflow": [
     "Shimmer is built working closely with Claude as a pairing partner, inside a strict loop: write the spec/decision first (an ADR, or a section of the project's own architecture doc), make one small, reviewable change against it, read every line of the diff myself before it's accepted, then run the full gate — format, lint and the test suite — before moving on.",
     "The architecture document is the actual source of truth for the project, not a README written after the fact: when the code and the doc disagree, the doc wins and the code gets fixed, which keeps an AI collaborator (or a future me) from quietly drifting the design one plausible-looking patch at a time."
