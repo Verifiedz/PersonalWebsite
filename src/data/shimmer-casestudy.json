@@ -1,0 +1,100 @@
+{
+  "title": "Shimmer",
+  "tagline": "A local-first engineering platform that runs your workspaces, task queue, scheduler, trackers and fetchers on your own machine — no account, no server.",
+  "status": "Pre-launch — core engine under active construction",
+  "tags": [
+    "Rust",
+    "Tokio",
+    "SQLite",
+    "Unix sockets",
+    "CLI",
+    "Async I/O",
+    "Event-driven"
+  ],
+  "overview": [
+    "Shimmer is built around one idea: a job tracker, a LeetCode tracker, a reading list and a dev-setup launcher are the same handful of mechanisms — a records engine, a task queue, a scheduler, a fetcher — wearing different data. One long-lived daemon owns all state; the CLI (and later a TUI) is a thin client that talks to it over a Unix socket. Nothing durable lives only in memory: every collection, workspace and event is a human-readable file first, and a SQLite index is a derived, disposable cache on top — delete it and the daemon rebuilds it from the file history, never the other way around.",
+    "Features don't call each other directly. Records, fetchers, the scheduler, automations and notify are independent modules that only communicate by emitting and reacting to events on a shared bus. That's what lets a completed job application turn into a desktop notification three modules later without any of them importing one another — and what will let third-party trackers plug in later without touching the core."
+  ],
+  "architectureNotes": [
+    "Core services (the queue, the scheduler, the event bus) live in the daemon; everything else — records, fetchers, workspaces, notify, automations — is a module registered at startup, each sandboxed to its own data namespace through a capability object (`Ctx`) rather than a shared filesystem handle.",
+    "The queue and scheduler are deliberately separate: the scheduler only knows about time and enqueues a task when a trigger fires; the queue only knows about execution, lanes and concurrency. A scheduled fetch and a manual one join the same lane in the order they arrived — nothing jumps the line without explicit, audited confirmation.",
+    "Workspaces are the one place Shimmer spawns real OS processes: a numbered list of launch scripts per workspace, each `detached` (outlives the daemon — an editor, a browser) or `supervised` (timeout-enforced, killed as a whole process group on failure). A failed step marks the workspace `dirty` rather than pretending the launch succeeded.",
+    "All of this is one Rust binary with zero required external services — not Postgres, not Redis, not a container. `cargo build --release` and a config file is the whole deployment story."
+  ],
+  "testing": {
+    "summary": "550 tests passing, 0 failed, across every crate in the workspace — `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test --workspace` all gate every change before it merges.",
+    "image": null
+  },
+  "videos": [],
+  "aiWorkflow": [
+    "Shimmer is built working closely with Claude as a pairing partner, inside a strict loop: write the spec/decision first (an ADR, or a section of the project's own architecture doc), make one small, reviewable change against it, read every line of the diff myself before it's accepted, then run the full gate — format, lint and the test suite — before moving on.",
+    "The architecture document is the actual source of truth for the project, not a README written after the fact: when the code and the doc disagree, the doc wins and the code gets fixed, which keeps an AI collaborator (or a future me) from quietly drifting the design one plausible-looking patch at a time."
+  ],
+  "gallery": [
+    {
+      "src": "/images/projects/shimmer-casestudy/architecture.webp",
+      "alt": "Shimmer architecture whiteboard sketch",
+      "caption": "Architecture, sketched before a line of code: one central daemon owning the module registry, event bus, HTTP gateway, scheduler and store, reached over an IPC connection by the CLI, a future TUI and GUI."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/commands.webp",
+      "alt": "shimmer --help listing every top-level command",
+      "caption": "One CLI surface for every mechanism — records, workspaces, scheduler, automations, notify, fetchers and the queue — all talking to the same daemon."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/doctor.webp",
+      "alt": "shimmer doctor reporting every module healthy",
+      "caption": "`shimmer doctor`: one command that checks every module and the store at once. These are this machine's real numbers from actual use — 27 schedules, 43 records, 9 fetch sources — not a fresh install."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/workspaces-list.webp",
+      "alt": "shimmer workspaces list showing five configured workspaces",
+      "caption": "Workspaces: five configured launch profiles on this machine — a live demo panel, two game setups, a daily-dev setup and a VM — each just a folder of numbered launch scripts."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/workspaces-active.webp",
+      "alt": "shimmer workspaces show detailing a workspace's launch steps",
+      "caption": "`workspaces show`: the exact steps a launch runs — editor, monitors, notes, chat, browser, each optionally placed on a given workspace and monitor — with the daily-dev workspace now active."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/workspaces-stop.webp",
+      "alt": "shimmer workspaces stop reporting what it closed and what it left open",
+      "caption": "Stopping a workspace closes exactly what it placed, and says plainly what it intentionally left open and why — an unplaced chat window, an Obsidian vault that might hold unsaved edits."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/records.webp",
+      "alt": "shimmer records list across three different trackers",
+      "caption": "Three unrelated trackers — open-source contributions, a reading list, and roughly 40 real job applications — all the same generic records engine, differing only in field schema."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/fetchers-list.webp",
+      "alt": "shimmer fetchers list showing nine configured sources",
+      "caption": "`fetchers list`: nine sources spanning job boards, arXiv, Hacker News and a GitHub releases feed — one scheduling, dedup and rate-limiting engine underneath every one of them."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/fetchers-hn.webp",
+      "alt": "shimmer fetchers items showing real Hacker News front-page stories",
+      "caption": "A real fetch, not a mock: 22 current Hacker News front-page stories pulled and deduplicated in one call."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/fetchers-cajobs-proof.webp",
+      "alt": "A fetched job posting shown beside its real Job Bank Canada page",
+      "caption": "Proof it's real, not fabricated: the fetched listing on the right, the actual Job Bank Canada posting it points to open on the left."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/fetchers-arxiv-proof.webp",
+      "alt": "A fetched arXiv paper shown beside its real abstract page",
+      "caption": "Same pattern against a second, unrelated source: the terminal's result matched against the live arXiv abstract page it found."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/scheduler.webp",
+      "alt": "shimmer scheduler list showing scheduled fetches and past one-shot runs",
+      "caption": "`scheduler list`: every fetch is itself a scheduled one-shot task, sitting beside the real history of past workspace launches and a scheduled notification — one scheduler for any kind of work."
+    },
+    {
+      "src": "/images/projects/shimmer-casestudy/automations-notify.webp",
+      "alt": "An automation rule and a live desktop notification firing",
+      "caption": "The event chain, live: an automation already fired from a completed record 52 minutes earlier, and a fresh desktop notification proves real delivery, with no module calling another directly — only events."
+    }
+  ]
+}

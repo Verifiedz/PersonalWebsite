@@ -5,6 +5,8 @@ import Footer from "@/Components/Footer";
 import RouteGuard from "@/Components/RouteGuard";
 import Home from "@/Components/Home";
 import ProjectDetail from "@/Components/Projects/ProjectDetail";
+import ShimmerCaseStudy from "@/Components/Projects/ShimmerCaseStudy";
+import WorkSamples from "@/Components/Projects/WorkSamples";
 import NotFound from "@/Components/NotFound";
 import BackgroundFX from "@/Components/Background/BackgroundFX";
 
@@ -34,6 +36,32 @@ export default function App() {
               element={
                 <RouteGuard canActivate>
                   <Home />
+                </RouteGuard>
+              }
+            />
+            {/*
+              Private, unlisted: never linked from the navbar or the Projects
+              grid (those are driven by projects.json; this page deliberately
+              isn't in it), and not in any sitemap. React Router ranks this
+              exact static path above the dynamic "/projects/:slug" below
+              regardless of declaration order, so it can never collide with a
+              public project slug. Reachable only by whoever has this exact
+              URL — share it directly, never post it publicly.
+            */}
+            <Route
+              path="/projects/shimmer-rblfaxxo"
+              element={
+                <RouteGuard canActivate>
+                  <ShimmerCaseStudy />
+                </RouteGuard>
+              }
+            />
+            {/* Private, unlisted work samples (ticketing + TelHab); share URL directly. */}
+            <Route
+              path="/projects/samples-070b80f3"
+              element={
+                <RouteGuard canActivate>
+                  <WorkSamples />
                 </RouteGuard>
               }
             />
